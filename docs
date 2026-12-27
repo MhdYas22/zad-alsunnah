@@ -273,7 +273,7 @@
         <span class="badge">يعمل بدون إنترنت</span>
       </div>
 
-      <a id="downloadBtn" class="download-btn" href="https://github.com/MohammedYaseen2023/zad-alsunnah/releases/latest" rel="noopener">
+      <a id="downloadBtn" class="download-btn" href="https://github.com/MhdYas22/zad-alsunnah/releases/latest" rel="noopener">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
           <polyline points="7 10 12 15 17 10"/>
@@ -343,7 +343,7 @@
 
     <footer>
       <p>
-        <a id="allReleasesLink" href="https://github.com/MohammedYaseen2023/zad-alsunnah/releases" target="_blank" rel="noopener">عرض جميع الإصدارات وملف التحقق SHA-256</a>
+        <a id="allReleasesLink" href="https://github.com/MhdYas22/zad-alsunnah/releases" target="_blank" rel="noopener">عرض جميع الإصدارات وملف التحقق SHA-256</a>
       </p>
       <div class="footer-meta">
         <span>تطوير: محمد ياسين سلام — زاد السُنَّة</span>
@@ -354,7 +354,7 @@
   </main>
 
   <script>
-    const GITHUB_USER = 'MohammedYaseen2023';
+    const GITHUB_USER = 'MhdYas22';
     const GITHUB_REPO = 'zad-alsunnah';
 
     const fallbackUrl = `https://github.com/${GITHUB_USER}/${GITHUB_REPO}/releases/latest`;
