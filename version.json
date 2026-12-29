@@ -3,6 +3,10 @@
   "versionCode": 2,
   "apkUrl": "https://heroic-sprite-96d0b0.netlify.app/",
   "shareUrl": "https://heroic-sprite-96d0b0.netlify.app/",
+  "mirrorUrls": [
+    "https://github.com/MhdYas22/zad-alsunnah/releases/download/v1.0.1/zad-alsunnah.apk",
+    "https://github.com/MhdYas22/zad-alsunnah/releases/tag/v1.0.1"
+  ],
   "releaseNotes": [
     "إعادة تنظيم الإعدادات وفصلها بوضوح (المواقيت، القرآن والورد، الأذكار والسنن، المظهر) مع تمييز لوني هادئ للأقسام.",
     "دعم الوضع الداكن للمصحف (مع معالجة ألوان التجويد)، وإصلاح العرض في الوضع الأفقي، وإضافة زر التفسير الكامل للصفحة بدون إنترنت.",
