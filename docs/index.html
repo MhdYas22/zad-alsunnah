@@ -25,7 +25,7 @@
       --radius: 14px;
     }
 
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
@@ -273,7 +273,7 @@
         <span class="badge">يعمل بدون إنترنت</span>
       </div>
 
-      <a id="downloadBtn" class="download-btn" href="https://github.com/MhdYas22/zad-alsunnah/releases/latest" rel="noopener">
+      <a id="downloadBtn" class="download-btn" href="https://github.com/MhdYas22/zad-alsunnah/releases/latest/download/zad-alsunnah.apk" rel="noopener">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
           <polyline points="7 10 12 15 17 10"/>
@@ -282,7 +282,7 @@
         <span id="btnText">تحميل التطبيق للأندرويد (APK)</span>
       </a>
 
-      <div id="releaseMeta" class="meta-info">جاري جلب أحدث إصدار...</div>
+      <div id="releaseMeta" class="meta-info">جاري التحقق من أحدث إصدار...</div>
     </section>
 
     <!-- Installation Guide Card -->
@@ -356,26 +356,34 @@
   <script>
     const GITHUB_USER = 'MhdYas22';
     const GITHUB_REPO = 'zad-alsunnah';
+    const FALLBACK_APK_NAME = 'zad-alsunnah.apk';
 
-    const fallbackUrl = `https://github.com/${GITHUB_USER}/${GITHUB_REPO}/releases/latest`;
+    const fallbackApkUrl = `https://github.com/${GITHUB_USER}/${GITHUB_REPO}/releases/latest/download/${FALLBACK_APK_NAME}`;
+    const fallbackReleasesUrl = `https://github.com/${GITHUB_USER}/${GITHUB_REPO}/releases`;
     const apiUrl = `https://api.github.com/repos/${GITHUB_USER}/${GITHUB_REPO}/releases/latest`;
 
     const downloadBtn = document.getElementById('downloadBtn');
     const releaseMeta = document.getElementById('releaseMeta');
     const allReleasesLink = document.getElementById('allReleasesLink');
 
-    downloadBtn.href = fallbackUrl;
-    allReleasesLink.href = `https://github.com/${GITHUB_USER}/${GITHUB_REPO}/releases`;
+    downloadBtn.href = fallbackApkUrl;
+    allReleasesLink.href = fallbackReleasesUrl;
 
     async function loadLatestRelease() {
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 5000);
+
       try {
-        const res = await fetch(apiUrl);
+        const res = await fetch(apiUrl, { signal: controller.signal });
+        clearTimeout(timeoutId);
         if (!res.ok) throw new Error('Release fetch failed');
         const data = await res.json();
 
         const apkAssets = (data.assets || []).filter(a => a.name.toLowerCase().endsWith('.apk'));
         const preferredApk =
-          apkAssets.find(a => a.name.toLowerCase().includes('arm64')) || apkAssets[0];
+          apkAssets.find(a => a.name.toLowerCase().includes('zad-alsunnah')) ||
+          apkAssets.find(a => a.name.toLowerCase().includes('arm64')) ||
+          apkAssets[0];
 
         if (preferredApk) {
           downloadBtn.href = preferredApk.browser_download_url;
@@ -386,7 +394,8 @@
           releaseMeta.textContent = `أحدث إصدار: ${data.tag_name || 'متوفر عبر صفحة الإصدارات'}`;
         }
       } catch (err) {
-        releaseMeta.textContent = 'اضغط للانتقال مباشرة إلى أحدث نسخة متوفرة';
+        clearTimeout(timeoutId);
+        releaseMeta.textContent = 'رابط مباشر جاهز للتحميل (إذا تعذّر GitHub في شبكتك فاستخدم مرآة محلية للملف)';
       }
     }
 
