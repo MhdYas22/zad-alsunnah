@@ -3,25 +3,26 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>تحميل تطبيق زاد السُنَّة | للأندرويد</title>
-  <meta name="description" content="تطبيق زاد السُنَّة للقرآن الكريم، الورد اليومي، الأذكار الصحيحة، ومواقيت الصلاة — مجاني بالكامل وبدون إعلانات." />
+  <title>زاد السُنَّة — الصفحة الرسمية للتحميل</title>
+  <meta name="description" content="الصفحة الرسمية لتحميل تطبيق زاد السُنَّة للأندرويد: المصحف الشريف، الورد اليومي، الأذكار الصحيحة، ومواقيت الصلاة بدون إنترنت وبشكل مجاني تماماً." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f8fafc;
+      --bg: #f6f5f0;
       --surface: #ffffff;
-      --border: #e2e8f0;
-      --primary: #0f766e;
-      --primary-hover: #115e59;
-      --primary-soft: #f0fdfa;
-      --primary-border: #ccfbf1;
-      --text: #0f172a;
-      --muted: #475569;
-      --warning-bg: #fffbeb;
-      --warning-border: #fde68a;
-      --warning-text: #92400e;
+      --surface-alt: #fbfaf7;
+      --border: #e5e2d9;
+      --primary: #145345;
+      --primary-hover: #0f3f34;
+      --primary-soft: #eef6f3;
+      --primary-border: #cbe2da;
+      --accent: #9a6b2f;
+      --accent-soft: #fbf5eb;
+      --accent-border: #ead9be;
+      --text: #1c2421;
+      --muted: #58635e;
       --radius: 14px;
     }
 
@@ -35,199 +36,335 @@
       font-family: 'Cairo', system-ui, -apple-system, sans-serif;
       background-color: var(--bg);
       color: var(--text);
-      line-height: 1.7;
-      padding: 24px 16px 48px;
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
     }
 
-    .container {
-      max-width: 680px;
+    .wrap {
+      max-width: 920px;
       margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    /* Top Bar */
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 0;
+      margin-bottom: 28px;
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 800;
+      font-size: 1.12rem;
+    }
+
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .top-link {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--primary);
+      text-decoration: none;
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+    }
+
+    .top-link:hover {
+      background: #e2f0eb;
+    }
+
+    /* Hero Grid */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.95fr;
+      gap: 18px;
+      margin-bottom: 22px;
     }
 
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 28px 22px;
-      margin-bottom: 18px;
+      padding: 26px 24px;
     }
 
-    /* Hero Section */
-    .hero {
-      text-align: center;
-    }
-
-    .app-icon {
-      width: 84px;
-      height: 84px;
-      margin: 0 auto 16px;
-      border-radius: 20px;
-      background: var(--primary-soft);
-      border: 1px solid var(--primary-border);
-      display: flex;
+    .pill {
+      display: inline-flex;
       align-items: center;
-      justify-content: center;
-      color: var(--primary);
+      gap: 6px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      padding: 3px 11px;
+      border-radius: 999px;
+      margin-bottom: 14px;
     }
 
-    .hero h1 {
-      font-size: 1.9rem;
+    .hero-title {
+      font-size: 2rem;
       font-weight: 800;
-      margin-bottom: 6px;
+      line-height: 1.3;
+      margin-bottom: 10px;
       color: var(--text);
     }
 
-    .hero p.subtitle {
+    .hero-desc {
       color: var(--muted);
-      font-size: 1rem;
-      max-width: 480px;
-      margin: 0 auto 22px;
+      font-size: 0.98rem;
+      margin-bottom: 22px;
     }
 
-    .badges {
+    .actions {
       display: flex;
-      justify-content: center;
       flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 24px;
+      gap: 10px;
+      align-items: center;
     }
 
-    .badge {
-      font-size: 0.82rem;
-      font-weight: 600;
-      padding: 4px 12px;
-      border-radius: 999px;
-      background: var(--primary-soft);
-      color: var(--primary);
-      border: 1px solid var(--primary-border);
-    }
-
-    .download-btn {
+    .btn-primary {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 10px;
-      width: 100%;
-      max-width: 360px;
+      gap: 9px;
       background: var(--primary);
       color: #ffffff;
       text-decoration: none;
-      font-size: 1.12rem;
       font-weight: 700;
-      padding: 15px 24px;
-      border-radius: 12px;
+      font-size: 1rem;
+      padding: 13px 22px;
+      border-radius: 10px;
       border: 1px solid var(--primary);
       transition: background 0.15s ease;
-      cursor: pointer;
     }
 
-    .download-btn:hover {
+    .btn-primary:hover {
       background: var(--primary-hover);
     }
 
-    .meta-info {
-      margin-top: 12px;
-      font-size: 0.86rem;
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      background: var(--surface-alt);
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 13px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: #f0eee7;
+    }
+
+    .release-meta {
+      margin-top: 14px;
+      font-size: 0.85rem;
       color: var(--muted);
-      min-height: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    /* Trust / Specs Card */
+    .specs-card {
+      background: var(--surface-alt);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .specs-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text);
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .spec-list {
+      list-style: none;
+      display: grid;
+      gap: 11px;
+    }
+
+    .spec-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.9rem;
+    }
+
+    .spec-label {
+      color: var(--muted);
+    }
+
+    .spec-val {
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .trust-note {
+      font-size: 0.82rem;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      line-height: 1.6;
     }
 
     /* Section Headings */
-    .section-title {
-      font-size: 1.15rem;
-      font-weight: 700;
+    .section {
+      margin-bottom: 22px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
       margin-bottom: 14px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
+      gap: 12px;
     }
 
-    /* Trust / Warning Note */
-    .notice {
-      background: var(--warning-bg);
-      border: 1px solid var(--warning-border);
-      color: var(--warning-text);
-      border-radius: 10px;
-      padding: 12px 14px;
-      font-size: 0.9rem;
-      margin-bottom: 18px;
+    .section-head h2 {
+      font-size: 1.15rem;
+      font-weight: 800;
     }
 
-    /* Steps */
-    .steps {
+    .section-head span {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    /* Features */
+    .features-grid {
       display: grid;
-      gap: 12px;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
     }
 
-    .step {
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-      padding: 12px;
+    .feature-card {
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      background: #fcfdfd;
+      border-radius: var(--radius);
+      padding: 18px;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
     }
 
-    .step-num {
+    .icon-badge {
       flex-shrink: 0;
-      width: 30px;
-      height: 30px;
-      border-radius: 8px;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
       background: var(--primary-soft);
-      color: var(--primary);
       border: 1px solid var(--primary-border);
-      display: flex;
+      color: var(--primary);
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-weight: 800;
-      font-size: 0.95rem;
-      margin-top: 2px;
     }
 
-    .step strong {
-      display: block;
-      font-size: 0.96rem;
-      margin-bottom: 2px;
-    }
-
-    .step span {
-      font-size: 0.88rem;
-      color: var(--muted);
-    }
-
-    /* Features Grid */
-    .features {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 12px;
-    }
-
-    .feature {
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 14px;
-      background: #fcfdfd;
-    }
-
-    .feature h3 {
+    .feature-card h3 {
       font-size: 0.98rem;
       font-weight: 700;
-      color: var(--primary);
-      margin-bottom: 4px;
+      margin-bottom: 3px;
     }
 
-    .feature p {
-      font-size: 0.88rem;
+    .feature-card p {
+      font-size: 0.86rem;
       color: var(--muted);
+      line-height: 1.65;
+    }
+
+    /* Install Steps */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .step-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+    }
+
+    .step-index {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 0.88rem;
+      margin-bottom: 10px;
+    }
+
+    .step-card h3 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .step-card p {
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.65;
     }
 
     /* Footer */
     footer {
-      text-align: center;
+      border-top: 1px solid var(--border);
+      padding: 24px 0 36px;
+      margin-top: 12px;
       font-size: 0.85rem;
       color: var(--muted);
-      margin-top: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
     }
 
     footer a {
@@ -240,118 +377,196 @@
       text-decoration: underline;
     }
 
-    .footer-meta {
-      margin-top: 8px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
+    @media (max-width: 760px) {
+      .hero-grid,
+      .features-grid,
+      .steps-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-title {
+        font-size: 1.65rem;
+      }
+
+      .btn-primary,
+      .btn-secondary {
+        width: 100%;
+      }
     }
   </style>
 </head>
 <body>
-  <main class="container">
-    <!-- Hero Card -->
-    <section class="card hero">
-      <div class="app-icon" aria-hidden="true">
-        <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
-          <path d="M12 7v6"/>
-          <path d="M9 10h6"/>
-        </svg>
-      </div>
 
-      <h1>تطبيق زاد السُنَّة</h1>
-      <p class="subtitle">
-        رفيقك اليومي للقرآن الكريم، الورد اليومي، الأذكار الصحيحة، ومواقيت الصلاة — يعمل بدون إنترنت وبشكل مجاني تماماً.
-      </p>
-
-      <div class="badges">
-        <span class="badge">مجاني 100%</span>
-        <span class="badge">بدون إعلانات</span>
-        <span class="badge">يعمل بدون إنترنت</span>
-      </div>
-
-      <a id="downloadBtn" class="download-btn" href="https://github.com/MhdYas22/zad-alsunnah/releases/latest/download/zad-alsunnah.apk" rel="noopener">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-          <polyline points="7 10 12 15 17 10"/>
-          <line x1="12" y1="15" x2="12" y2="3"/>
-        </svg>
-        <span id="btnText">تحميل التطبيق للأندرويد (APK)</span>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
+          </svg>
+        </span>
+        <span>زاد السُنَّة</span>
       </a>
+      <a id="topReleasesLink" class="top-link" href="https://github.com/MhdYas22/zad-alsunnah/releases" target="_blank" rel="noopener">
+        الإصدارات الرسمية على GitHub
+      </a>
+    </div>
+  </header>
 
-      <div id="releaseMeta" class="meta-info">جاري التحقق من أحدث إصدار...</div>
+  <main class="wrap">
+    <!-- Hero -->
+    <section class="hero-grid">
+      <div class="card">
+        <div class="pill">نسخة الأندرويد الرسمية</div>
+        <h1 class="hero-title">تطبيق زاد السُنَّة</h1>
+        <p class="hero-desc">
+          تطبيق يومي هادئ يجمع المصحف الشريف، الورد اليومي، الأذكار الصحيحة بمصادرها، ومواقيت الصلاة — مصمم للعمل الكامل بدون إنترنت، ومجاني بالكامل دون أي إعلانات.
+        </p>
+
+        <div class="actions">
+          <a id="downloadBtn" class="btn-primary" href="https://github.com/MhdYas22/zad-alsunnah/releases/latest/download/zad-alsunnah.apk" rel="noopener">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            <span>تحميل التطبيق (APK)</span>
+          </a>
+
+          <a id="verifyLink" class="btn-secondary" href="https://github.com/MhdYas22/zad-alsunnah/releases" target="_blank" rel="noopener">
+            ملف التحقق SHA-256
+          </a>
+        </div>
+
+        <div id="releaseMeta" class="release-meta">جاري جلب بيانات أحدث إصدار...</div>
+      </div>
+
+      <aside class="card specs-card">
+        <div>
+          <div class="specs-title">معلومات النسخة والموثوقية</div>
+          <ul class="spec-list" style="margin-top: 12px;">
+            <li class="spec-item">
+              <span class="spec-label">التكلفة والإعلانات</span>
+              <span class="spec-val">مجاني 100% بلا إعلانات</span>
+            </li>
+            <li class="spec-item">
+              <span class="spec-label">الاتصال بالإنترنت</span>
+              <span class="spec-val">يعمل بدون إنترنت</span>
+            </li>
+            <li class="spec-item">
+              <span class="spec-label">النظام المدعوم</span>
+              <span class="spec-val">أندرويد (arm64-v8a)</span>
+            </li>
+            <li class="spec-item">
+              <span class="spec-label">مصدر الاستضافة</span>
+              <span class="spec-val">GitHub Releases</span>
+            </li>
+          </ul>
+        </div>
+        <div class="trust-note">
+          التطبيق موقّع رقمياً؛ في حال وجود نسخة سابقة على هاتفك، سيُحدّث فوقها مباشرة مع حفظ بيانات الورد والمفضلة.
+        </div>
+      </aside>
     </section>
 
-    <!-- Installation Guide Card -->
-    <section class="card">
-      <h2 class="section-title">طريقة التثبيت في 3 خطوات بسيطة</h2>
-
-      <div class="notice">
-        <strong>ملاحظة مطمئنة:</strong> التطبيق آمن تماماً، وتظهر رسالة التحذير المعتادة من أندرويد فقط لأن التحميل يتم مباشرة من خارج متجر Google Play.
+    <!-- Features -->
+    <section class="section">
+      <div class="section-head">
+        <h2>أبرز مميزات التطبيق</h2>
+        <span>بسيط، سريع، ومصمم للاستخدام اليومي</span>
       </div>
+      <div class="features-grid">
+        <article class="feature-card">
+          <div class="icon-badge" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+              <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+            </svg>
+          </div>
+          <div>
+            <h3>المصحف الشريف والتفسير</h3>
+            <p>عرض واضح بصفحات مريحة للعين، مع دعم الوضع الليلي، الوضع الأفقي، والتفسير الميسّر بدون إنترنت.</p>
+          </div>
+        </article>
 
-      <div class="steps">
-        <div class="step">
-          <div class="step-num">1</div>
-          <div>
-            <strong>اضغط على زر التحميل أعلاه</strong>
-            <span>إذا ظهرت رسالة «قد يكون الملف ضاراً»، اختر <b>التنزيل على أي حال (Download anyway)</b>.</span>
+        <article class="feature-card">
+          <div class="icon-badge" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 20h9"/>
+              <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/>
+            </svg>
           </div>
-        </div>
-        <div class="step">
-          <div class="step-num">2</div>
           <div>
-            <strong>افتح الملف بعد اكتمال التنزيل</strong>
-            <span>إذا طلب الهاتف الإذن لأول مرة، اضغط «الإعدادات» ثم فعّل <b>السماح من هذا المصدر</b> وارجع خطوة للخلف.</span>
+            <h3>الورد اليومي والختمة</h3>
+            <p>متابعة منظمة للورد اليومي وإحصائيات الختمة مع إمكانية تخصيص عدد الصفحات وفصل القراءة الحرة.</p>
           </div>
-        </div>
-        <div class="step">
-          <div class="step-num">3</div>
+        </article>
+
+        <article class="feature-card">
+          <div class="icon-badge" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/>
+              <path d="M12 8v4l3 3"/>
+            </svg>
+          </div>
           <div>
-            <strong>اضغط «تثبيت» (Install)</strong>
-            <span>في حال وجود نسخة قديمة لديك، سيتم التحديث فوقها مباشرة دون فقدان بيانات الورد أو الإعدادات.</span>
+            <h3>الأذكار الصحيحة</h3>
+            <p>أذكار الصباح والمساء وما بعد الصلاة والنوم مع عدّاد هادئ وعرض تخريج الحديث بلمسة مطوّلة.</p>
           </div>
-        </div>
+        </article>
+
+        <article class="feature-card">
+          <div class="icon-badge" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2v4"/>
+              <path d="m4.93 4.93 2.83 2.83"/>
+              <path d="M2 12h4"/>
+              <path d="M20 12h2"/>
+              <path d="m19.07 4.93-2.83 2.83"/>
+              <path d="M16 12a4 4 0 0 0-8 0"/>
+              <path d="M2 18h20"/>
+            </svg>
+          </div>
+          <div>
+            <h3>مواقيت الصلاة والنسخ الاحتياطي</h3>
+            <p>عرض دقيق لمواقيت الصلاة وتنبيهات يومية مع إمكانية حفظ نسخة احتياطية محلية لبياناتك بسهولة.</p>
+          </div>
+        </article>
       </div>
     </section>
 
-    <!-- Features Card -->
-    <section class="card">
-      <h2 class="section-title">أبرز مميزات التطبيق</h2>
-      <div class="features">
-        <div class="feature">
-          <h3>المصحف الشريف</h3>
-          <p>خط واضح ومريح للعين، مع دعم الوضع الليلي، الوضع الأفقي، والتفسير الميسّر بلمسة واحدة.</p>
+    <!-- Install Steps -->
+    <section class="section">
+      <div class="section-head">
+        <h2>طريقة التثبيت على أندرويد</h2>
+        <span>تظهر رسالة التحذير المعتادة فقط لأن التحميل من خارج متجر Play</span>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-index">1</div>
+          <h3>تنزيل ملف APK</h3>
+          <p>اضغط على زر التحميل أعلاه. إذا ظهر تنبيه المتصفح المعتاد، اختر <b>التنزيل على أي حال</b>.</p>
         </div>
-        <div class="feature">
-          <h3>الورد اليومي والختمة</h3>
-          <p>تتبع تلقائي لتقدمك اليومي في القراءة مع إمكانية تخصيص عدد الصفحات والتذكير الذكي.</p>
+        <div class="step-card">
+          <div class="step-index">2</div>
+          <h3>السماح بالتثبيت</h3>
+          <p>افتح الملف بعد التنزيل؛ وإذا طُلب الإذن لأول مرة، فعّل <b>السماح من هذا المصدر</b> ثم ارجع خطوة.</p>
         </div>
-        <div class="feature">
-          <h3>الأذكار الصحيحة</h3>
-          <p>أذكار الصباح والمساء وما بعد الصلاة مع عدّاد ذكي وإمكانية عرض تخريج الحديث.</p>
-        </div>
-        <div class="feature">
-          <h3>مواقيت الصلاة</h3>
-          <p>عرض دقيق لمواقيت الصلاة والتنبيهات اليومية دون الحاجة لاتصال دائم بالإنترنت.</p>
+        <div class="step-card">
+          <div class="step-index">3</div>
+          <h3>تثبيت أو تحديث</h3>
+          <p>اضغط <b>تثبيت (Install)</b>، وسيكتمل التثبيت أو التحديث المباشر دون فقدان أي بيانات.</p>
         </div>
       </div>
     </section>
-
-    <footer>
-      <p>
-        <a id="allReleasesLink" href="https://github.com/MhdYas22/zad-alsunnah/releases" target="_blank" rel="noopener">عرض جميع الإصدارات وملف التحقق SHA-256</a>
-      </p>
-      <div class="footer-meta">
-        <span>تطوير: محمد ياسين سلام — زاد السُنَّة</span>
-        <span>|</span>
-        <a href="mailto:shaibani2008@gmail.com">shaibani2008@gmail.com</a>
-      </div>
-    </footer>
   </main>
+
+  <footer class="wrap">
+    <div>تطوير: <strong>محمد ياسين سلام</strong> — تطبيق زاد السُنَّة</div>
+    <div>
+      التواصل: <a href="mailto:shaibani2008@gmail.com">shaibani2008@gmail.com</a>
+    </div>
+  </footer>
 
   <script>
     const GITHUB_USER = 'MhdYas22';
@@ -359,15 +574,13 @@
     const FALLBACK_APK_NAME = 'zad-alsunnah.apk';
 
     const fallbackApkUrl = `https://github.com/${GITHUB_USER}/${GITHUB_REPO}/releases/latest/download/${FALLBACK_APK_NAME}`;
-    const fallbackReleasesUrl = `https://github.com/${GITHUB_USER}/${GITHUB_REPO}/releases`;
     const apiUrl = `https://api.github.com/repos/${GITHUB_USER}/${GITHUB_REPO}/releases/latest`;
 
     const downloadBtn = document.getElementById('downloadBtn');
     const releaseMeta = document.getElementById('releaseMeta');
-    const allReleasesLink = document.getElementById('allReleasesLink');
+    const verifyLink = document.getElementById('verifyLink');
 
     downloadBtn.href = fallbackApkUrl;
-    allReleasesLink.href = fallbackReleasesUrl;
 
     async function loadLatestRelease() {
       const controller = new AbortController();
@@ -381,21 +594,28 @@
 
         const apkAssets = (data.assets || []).filter(a => a.name.toLowerCase().endsWith('.apk'));
         const preferredApk =
+          apkAssets.find(a => a.name.toLowerCase() === FALLBACK_APK_NAME) ||
           apkAssets.find(a => a.name.toLowerCase().includes('zad-alsunnah')) ||
-          apkAssets.find(a => a.name.toLowerCase().includes('arm64')) ||
           apkAssets[0];
+
+        if (data.html_url) {
+          verifyLink.href = data.html_url;
+        }
 
         if (preferredApk) {
           downloadBtn.href = preferredApk.browser_download_url;
           const sizeMB = (preferredApk.size / (1024 * 1024)).toFixed(1);
           const version = data.tag_name || '';
-          releaseMeta.textContent = `أحدث إصدار: ${version}  •  الحجم: ${sizeMB} ميجابايت  •  لنظام أندرويد`;
+          const pubDate = data.published_at
+            ? new Date(data.published_at).toLocaleDateString('ar-YE', { year: 'numeric', month: 'short', day: 'numeric' })
+            : '';
+          releaseMeta.textContent = `أحدث إصدار: ${version} • الحجم: ${sizeMB} ميجابايت${pubDate ? ' • تاريخ النشر: ' + pubDate : ''}`;
         } else {
-          releaseMeta.textContent = `أحدث إصدار: ${data.tag_name || 'متوفر عبر صفحة الإصدارات'}`;
+          releaseMeta.textContent = `أحدث إصدار: ${data.tag_name || 'متوفر عبر GitHub Releases'}`;
         }
       } catch (err) {
         clearTimeout(timeoutId);
-        releaseMeta.textContent = 'رابط مباشر جاهز للتحميل (إذا تعذّر GitHub في شبكتك فاستخدم مرآة محلية للملف)';
+        releaseMeta.textContent = 'الرابط المباشر جاهز للتحميل (أحدث إصدار رسمي من GitHub).';
       }
     }
 
