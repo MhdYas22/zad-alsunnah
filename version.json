@@ -1,10 +1,10 @@
 {
   "version": "1.1.0",
   "versionCode": 2003,
-  "apkUrl": "https://heroic-sprite-96d0b0.netlify.app/",
-  "shareUrl": "https://heroic-sprite-96d0b0.netlify.app/",
+  "apkUrl": "https://zad-alsunnah.netlify.app/",
+  "shareUrl": "https://zad-alsunnah.netlify.app/",
   "mirrorUrls": [
-    "https://github.com/MhdYas22/zad-alsunnah/releases/download/v1.1.0/zad-alsunnah-v1.1.0-arm64-v8a.apk",
+    "https://github.com/MhdYas22/zad-alsunnah/releases/download/v1.1.0/zad-alsunnah.apk",
     "https://github.com/MhdYas22/zad-alsunnah/releases/tag/v1.1.0"
   ],
   "releaseNotes": [
